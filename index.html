@@ -601,8 +601,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .feat-r .feat-btn { align-self: flex-end; }
 .feat:hover .feat-btn, .feat-tell:hover .feat-btn { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(255,122,79,.35); }
 .feat-tell { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; margin: 72px 0 24px; padding: 44px 48px; border-radius: var(--r); border: 1px solid rgba(237,243,245,.14); background: linear-gradient(120deg, rgba(255,122,79,.12), rgba(29,51,64,.35)); color: inherit; text-decoration: none; transition: border-color .25s; }
-.feat-tell:hover { border-color: rgba(255,122,79,.55); }
-.feat-tell > div { display: grid; gap: 12px; max-width: 620px; }
+.feat-tell:hover { border-color: rgba(255,122,79,.55); } .feat-tell { position: relative; overflow: hidden; isolation: isolate; } .feat-tell .ft-col { position: absolute; inset: 0; z-index: -1; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; max-width: none; } .ft-col img { width: 100%; height: 100%; min-height: 0; object-fit: cover; filter: grayscale(1) contrast(1.05); opacity: .34; transition: opacity .5s; } .feat-tell:hover .ft-col img { opacity: .46; } .feat-tell .ft-col::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(21,25,28,.9) 0%, rgba(21,25,28,.62) 45%, rgba(21,25,28,.35) 100%), linear-gradient(120deg, rgba(255,122,79,.16), rgba(29,51,64,.3)); } @media (max-width: 800px) { .feat-tell .ft-col { grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; } .feat-tell .ft-col::after { background: linear-gradient(180deg, rgba(21,25,28,.82), rgba(21,25,28,.6)), linear-gradient(120deg, rgba(255,122,79,.16), rgba(29,51,64,.3)); } }
+.feat-tell > div:not(.ft-col) { display: grid; gap: 12px; max-width: 620px; }
 .feat-tell h2 { font-size: clamp(30px, 4vw, 54px); }
 @media (max-width: 760px) {
   .feat { height: 520px; margin-top: 56px; }
@@ -732,7 +732,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     </div>
   </a>
 
-  <div class="gut"><a class="feat-tell" href="#remember">
+  <div class="gut"><a class="feat-tell" href="#remember"><div class="ft-col" aria-hidden="true"><img src="img/portrait.jpg" alt="" loading="lazy" style="object-position:50% 30%"><img src="img/threshing.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="img/ronald.jpg" alt="" loading="lazy" style="object-position:50% 20%"><img src="img/fylling-family-1940.jpg" alt="" loading="lazy" style="object-position:50% 35%"><img src="img/farm01.jpg" alt="" loading="lazy" style="object-position:50% 50%"><img src="img/christ-mary-postcard.jpg" alt="" loading="lazy" style="object-position:50% 25%"><img src="img/eliason1898.jpg" alt="" loading="lazy" style="object-position:50% 35%"><img src="img/ronald-clarissa-later.jpg" alt="" loading="lazy" style="object-position:60% 25%"></div>
     <div><span class="mono">Family memories and corrections</span><h2>Tell us what you remember</h2><p>A name in a photo, a story from the farm, a date that's wrong. Send it and we'll add it.</p></div>
     <span class="feat-btn">Send a memory →</span>
   </a></div>
