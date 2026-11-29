@@ -1,4 +1,4 @@
-/* The rock: a 3D model of the ground around the Berget farm in Nes.
+/* The hill: a 3D model of the ground around the Berget farm in Nes.
    Heights come from data/terrain.js (Kartverket survey data, read from the open Terrain Tiles set).
    World units are metres. x is east, z is south, y is up. The origin is the registered Berget farm point. */
 (function () {
@@ -103,7 +103,7 @@
   };
   var ALL = Object.keys(PLACES);
   var CH = [
-    { h: 'The word', t: 'In 1839 the priest at Nes wrote the family’s name as Berget. It means the rock. It was the name of their farm. Nobody in the family knows which rock.',
+    { h: 'The word', t: 'In 1839 the priest at Nes wrote the family’s name as Berget. It means the hill. It was the name of their farm. Nobody in the family knows which hill.',
       p: [60.528, 9.105, 2700], l: [60.556, 9.165, 250], show: ['stave', 'berget'], dur: 2600,
       pics: [['ole-birth-1839', 'The 1839 entry', 'The Nes church book, 1839. Entry 39: Ole, born 6 August, son of Amund Halvorsen Berget.']] },
     { h: 'The church', t: 'The valley floor at Nes, 538 feet above the sea. The stave church stood about here. The family’s names were written in its book.',
@@ -116,7 +116,7 @@
       pics: [['ole-birth-1839', 'The witnesses\u2019 names', 'The Nes church book, 1839. The lower strip is the witnesses\u2019 column: Braaten, Dybedal, Berget and Storelie, as we read it.']] },
     { h: 'The yard', t: 'The yard is at 1,670 feet. The ground falls away to the west. This is the view from it, down to the valley and across to the hills on the far side.',
       p: [60.54615, 9.1976, null, 16], l: [60.556, 9.13, 420], show: [], dur: 4600 },
-    { h: 'Four suspects', t: 'Which rock? There are four candidates within half a mile of the door. Turn the model and judge for yourself.',
+    { h: 'Four suspects', t: 'Which hill? There are four candidates within half a mile of the door. Turn the model and judge for yourself.',
       p: [60.5458, 9.1895, 700], l: [60.5474, 9.2005, 575], show: ['berget', 'skriu', 's1', 's2', 's3', 's4'], dur: 4200, rings: 1, free: 1 },
     { h: 'The walk to church', t: '3.8 miles in a straight line and 1,130 feet down. On foot that is well over an hour down and about two hours back up. Their real path is not known, and it was longer than this line. If this is the farm, Ole was born up here in August 1839 and his name was written down there.',
       pics: [['gude-nes-church', 'The church, painted in 1845', 'The stave church at Nes, watercolor by Hans Gude, June 1845. Hallingdal Museum.'], ['ole-birth-1839', 'Ole\u2019s entry, 1839', 'The Nes church book, 1839. Entry 39: Ole, born 6 August, son of Amund Halvorsen Berget.']],
