@@ -691,6 +691,47 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .fy-r { grid-template-columns: 52px minmax(0, 1fr); } .fy-r a, .fy-r > span { grid-column: 2; }
   .fy-rec { padding: 16px; overflow-x: auto; }
 }
+
+/* the places: paper relief models */
+.pp-pick { display: grid; gap: 10px; margin: 0 0 16px; }
+.pp-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pp-row > .mono { width: 150px; flex: none; }
+.pp-row > div { display: flex; gap: 6px; flex-wrap: wrap; }
+.pp-row button { text-align: left; padding: 7px 14px 6px; border: 1px solid var(--rule); border-radius: 8px; font-size: 15px; font-weight: 500; line-height: 1.2; transition: border-color .2s, background .2s, color .2s; }
+.pp-row button small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.pp-row button:hover { border-color: var(--gold); }
+.pp-row button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.pp-row button[aria-pressed="true"] small { color: #4b5a62; }
+.pp-stage { position: relative; height: min(76vh, 780px); min-height: 460px; border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #2b3338 0%, #1a2024 60%, #14181b 100%); box-shadow: 0 1px 1px rgba(0,0,0,.35), 0 10px 24px -8px rgba(0,0,0,.6), 0 28px 60px -24px rgba(0,0,0,.75); }
+.pp-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.pp-stage canvas:active { cursor: grabbing; }
+.pp-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pp-labels button { position: absolute; left: 0; top: 0; pointer-events: auto; }
+.pp-labels button span { display: block; transform: translate(-50%, -100%); margin-top: -4px; white-space: nowrap; font-size: 12.5px; font-weight: 500; line-height: 1; padding: 6px 10px; border-radius: 99px; background: rgba(21,25,28,.86); border: 1px solid rgba(237,243,245,.18); transition: background .2s, border-color .2s, color .2s; }
+.pp-labels button:hover span { border-color: var(--gold); }
+.pp-labels button.on span { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.pp-eras { position: absolute; right: 16px; top: 14px; display: flex; padding: 3px; gap: 2px; background: rgba(21,25,28,.84); border: 1px solid var(--rule); border-radius: 99px; }
+.pp-eras button { font-size: 12px; padding: 4px 12px; border-radius: 99px; color: var(--muted); transition: color .2s, background .2s; }
+.pp-eras button:hover { color: var(--ink); }
+.pp-eras button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.pp-busy .pp-eras { opacity: .7; }
+.pp-card { position: absolute; left: 16px; bottom: 16px; width: min(360px, calc(100% - 84px)); background: rgba(21,25,28,.88); backdrop-filter: blur(6px); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 16px 14px; }
+.pp-card h2 { font-family: "Newsreader", Georgia, serif; font-weight: 600; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.05; letter-spacing: -.02em; margin: 2px 0 6px; padding-right: 56px; }
+.pp-card > span.mono { display: block; padding-right: 58px; line-height: 1.5; }
+.pp-card p { font-size: 14px; line-height: 1.5; }
+.pp-go { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 13.5px; font-weight: 500; }
+.pp-go a { color: var(--gold); text-decoration: none; } .pp-go a:hover { text-decoration: underline; }
+.pp-tog { position: absolute; right: 12px; top: 10px; font-size: 11px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 99px; }
+.pp-back { font-size: 12px; color: var(--muted); margin-bottom: 2px; } .pp-back:hover { color: var(--ink); }
+.pp-min .pp-card p, .pp-min .pp-go, .pp-min .pp-back { display: none; }
+.pp-min .pp-card h2 { margin: 0; font-size: 19px; } .pp-min .pp-card > span.mono { display: none; }
+.pp-zoom { position: absolute; right: 16px; bottom: 16px; display: grid; gap: 6px; }
+.pp-zoom button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: rgba(21,25,28,.85); font-size: 18px; line-height: 1; }
+.pp-zoom button:hover { border-color: var(--flare); color: var(--flare); }
+.pp-fail { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; color: var(--muted); }
+.pp-key { margin-top: 12px; }
+.pp-src { margin-top: 40px; max-width: 70ch; font-size: 13px; color: var(--muted); } .pp-src p + p { margin-top: 8px; }
+@media (max-width: 600px) { .pp-row > .mono { width: 100%; } .pp-stage { height: 80vh; } .pp-labels button span { font-size: 11.5px; padding: 5px 8px; } .pp-eras { left: 12px; right: auto; } }
 </style>
 </head>
 <body>
@@ -1484,6 +1525,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   <p class="ch-src">Terrain: the Norwegian Mapping Authority's elevation survey, read from the open Terrain Tiles set (Kartverket, CC BY 4.0), with spot heights checked against Kartverket's elevation service. Satellite picture: Sentinel-2 cloudless 2021 by EOX IT Services GmbH, s2maps.eu (contains modified Copernicus Sentinel data 2021, CC BY-NC-SA 4.0); it shows the land today, not in 1839. Place names and positions: Kartverket's place-name register. The stave church position is about a third of a mile north-west of today's church, placed by us. The straight line to the church is not a route. The reading of the 1839 entry and of the name Skriu is ours.</p>
 </div></section>
 
+<section class="view" id="v-places" hidden><div class="gut">
+  <div class="head"><span class="mono">Paper relief</span><h1>The places</h1><p>Eight places where the family lived, modeled from the real ground, with old maps laid over them. Pick a place, then switch between the maps to see how it looked in their time.</p></div>
+  <div class="pp-pick" id="pp-pick"></div>
+  <div class="pp-stage" id="pp">
+    <canvas aria-label="A 3D paper model of the ground around the chosen place, with a map printed on top."></canvas>
+    <div class="pp-labels"></div>
+    <div class="pp-eras" role="group" aria-label="Map"></div>
+    <div class="pp-zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button></div>
+    <div class="pp-card" aria-live="polite"><button type="button" class="pp-tog mono" id="pp-tog" aria-expanded="true">Hide</button><button type="button" class="pp-back" id="pp-back" hidden>← Back</button><span class="mono" id="pp-step"></span><h2 id="pp-h"></h2><p id="pp-p"></p><div class="pp-go" id="pp-go"></div></div>
+    <p class="pp-fail" hidden></p>
+  </div>
+  <p class="mono pp-key">Drag to turn · pinch, scroll or use the buttons to zoom · <span id="pp-x"></span> · north is at the back when you start</p>
+  <div class="pp-src">
+    <p>The ground comes from the open Terrain Tiles elevation set (Mapzen, on the AWS Open Data registry), which uses USGS 3DEP data in the United States and Kartverket data in Norway. Each model is about 6 to 9 miles across.</p>
+    <p>American maps: <a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">USGS Historical Topographic Map Collection</a> (Brodhead and Janesville 1893; Orfordville and neighbors 1964; Byron, Dodge Center, Hayfield and Rock Dell, 1966 to 1976; Wyndmere 1907; Lidgerwood and Swan Lake 1965; Turtle Lake 1947) and The National Map, US Topo, public domain. Norwegian maps: <a href="https://kartkatalog.geonorge.no/" target="_blank" rel="noopener">Kartverket</a>, county maps (amtskart) from the 1800s, the scanned topographic series, and today's topographic map, CC BY 4.0.</p>
+    <p>Pins marked "about here" are worked out from land records, not surveyed. Built from an idea first tried as a separate app, Paper Terrain.</p>
+  </div>
+</div></section>
+
 <section class="view" id="v-unsolved" hidden><div class="gut">
   <div class="head"><span class="mono">Help solve one</span><h1>Unsolved</h1><p>Questions the family could help answer.</p></div>
   <div class="rooms" id="rooms"></div>
@@ -1497,6 +1557,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="data/terrain.js"></script>
 <script src="data/rock.js"></script>
+<script src="data/paper.js"></script>
 <script src="data/atlas.js"></script>
 <script src="data/people.js"></script>
 <script src="data/broom.js"></script>
@@ -1509,7 +1570,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   var PPL = window.PEOPLE || {}, A = window.ATLAS;
   var VIEWS = [['faces', 'Faces'], ['name', 'The name'], ['farm', 'The farm'], ['stories', 'Short stories'], ['line', 'The line'], ['crossing', 'The crossing'], ['ledger', 'The ledger'], ['church', 'The church'], ['rock', 'The hill'], ['unsolved', 'Unsolved'], ['home', 'Wall']];
-  var EXTRA = [['timeline', 'The timeline', '1390 to today, on one page'], ['who', 'Who\'s who', 'Everyone on the site, A to Z'], ['more-faces', 'More faces', 'The Fyllings, and Ron Berget\'s brothers and sisters'], ['fylling', 'The Fylling line', 'Clarissa\'s side: Sunnmøre and Helgeland'], ['nes', 'Nes in Ole\'s time', 'How big his world was'], ['art', 'Nes and Hallingdal in art', 'Paintings and drawings of the valley'], ['remember', 'Tell us what you remember', 'Send a memory or a correction to berget3333@gmail.com']];
+  var EXTRA = [['timeline', 'The timeline', '1390 to today, on one page'], ['who', 'Who\'s who', 'Everyone on the site, A to Z'], ['more-faces', 'More faces', 'The Fyllings, and Ron Berget\'s brothers and sisters'], ['fylling', 'The Fylling line', 'Clarissa\'s side: Sunnmøre and Helgeland'], ['nes', 'Nes in Ole\'s time', 'How big his world was'], ['art', 'Nes and Hallingdal in art', 'Paintings and drawings of the valley'], ['places', 'The places', 'Eight family places, in paper relief'], ['remember', 'Tell us what you remember', 'Send a memory or a correction to berget3333@gmail.com']];
   var INMENU = [['unsolved', 'Unsolved', 'Open questions'], ['home', 'The wall', 'Back to the start']];
   var MENU = EXTRA.filter(function (v) { return v[0] !== 'remember'; }).concat(INMENU, EXTRA.filter(function (v) { return v[0] === 'remember'; }));
   $('#xmenu').innerHTML = MENU.map(function (v) { return '<a href="#' + v[0] + '"' + (v[0] === 'remember' ? ' class="cta"' : '') + '>' + v[1] + '<small>' + v[2] + '</small></a>'; }).join('');
@@ -1687,7 +1748,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     VIEWS.forEach(function (v) { $('#v-' + v[0]).hidden = v[0] !== name; }); EXTRA.forEach(function (v) { $('#v-' + v[0]).hidden = v[0] !== name; }); $('#xbtn').classList.toggle('on', sub || name === 'unsolved'); document.querySelectorAll('#xmenu a').forEach(function (a) { if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); xclose();
     document.querySelectorAll('#nav a, #mnav a').forEach(function (a) { if (a.getAttribute('href') === '#' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     window.scrollTo(0, 0); if (toShip && $('#ship-part')) $('#ship-part').scrollIntoView();
-    if (window.ROCK) window.ROCK.show(name === 'rock');
+    if (window.ROCK) window.ROCK.show(name === 'rock'); if (window.PAPER) window.PAPER.show(name === 'places');
   }
   window.addEventListener('hashchange', show);
 
