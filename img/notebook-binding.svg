@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="720" viewBox="0 0 72 720" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3c2816"/><stop offset=".18" stop-color="#8b6330"/><stop offset=".48" stop-color="#4a3019"/><stop offset=".72" stop-color="#b68b48"/><stop offset="1" stop-color="#392412"/></linearGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8dfa0"/><stop offset=".18" stop-color="#bd9146"/><stop offset=".42" stop-color="#65421f"/><stop offset=".62" stop-color="#e3bd70"/><stop offset=".82" stop-color="#9b6d32"/><stop offset="1" stop-color="#3b2818"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#c99b4e"/><stop offset="1" stop-color="#68451f"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-20%" width="160%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.5"/><feOffset dy="2"/><feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="17" y="0" width="19" height="720" rx="5" fill="url(#spine)" stroke="#6d4b25" stroke-width="1"/>
+<path d="M20 0V720" stroke="#e7c47b" stroke-opacity=".45" stroke-width="1.4"/>
+<g filter="url(#shadow)" fill="none" stroke-linecap="round">
+<ellipse cx="27" cy="34" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 29C9 17 44 17 55 29" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 39C10 51 45 51 55 39" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="99" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 94C9 82 44 82 55 94" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 104C10 116 45 116 55 104" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="164" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 159C9 147 44 147 55 159" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 169C10 181 45 181 55 169" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="229" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 224C9 212 44 212 55 224" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 234C10 246 45 246 55 234" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="294" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 289C9 277 44 277 55 289" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 299C10 311 45 311 55 299" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="359" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 354C9 342 44 342 55 354" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 364C10 376 45 376 55 364" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="424" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 419C9 407 44 407 55 419" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 429C10 441 45 441 55 429" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="489" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 484C9 472 44 472 55 484" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 494C10 506 45 506 55 494" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="554" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 549C9 537 44 537 55 549" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 559C10 571 45 571 55 559" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="619" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 614C9 602 44 602 55 614" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 624C10 636 45 636 55 624" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+<ellipse cx="27" cy="684" rx="31" ry="14" stroke="url(#brass)" stroke-width="8"/><path d="M3 679C9 667 44 667 55 679" stroke="url(#shine)" stroke-width="1.5" opacity=".85"/><path d="M3 689C10 701 45 701 55 689" stroke="#3d2817" stroke-width="1.2" opacity=".65"/>
+</g>
+<g fill="#2e1e12" stroke="#d3a85b" stroke-width="1.2">
+<ellipse cx="27" cy="34" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="99" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="164" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="229" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="294" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="359" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="424" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="489" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="554" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="619" rx="4.2" ry="7.2"/>
+<ellipse cx="27" cy="684" rx="4.2" ry="7.2"/>
+</g>
+</svg>

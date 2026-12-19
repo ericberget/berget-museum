@@ -153,10 +153,10 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
 @media(prefers-reduced-motion:reduce){#bmn-root *{transition:none!important;animation:none!important}}
 
 /* FAMILY CONTRIBUTION DIALOG — the generated spiral-notebook concept, built around live controls. */
-.bmn-dialog{position:relative;isolation:isolate;width:min(560px,100%);max-height:min(91dvh,950px);overflow:auto;background-color:#f3ead8;background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(223,207,177,.10)),url("img/notebook-paper.webp");background-size:cover,220px 220px;background-repeat:no-repeat,repeat;background-blend-mode:normal,multiply;border:1px solid #d8c9ad;border-radius:9px;color:var(--bm-ink);box-shadow:0 24px 78px rgba(4,14,16,.42),0 7px 0 -3px #dfd1b7,0 11px 0 -5px #c6b38e,inset 0 0 0 1px rgba(255,255,255,.5)}
-.bmn-dialog:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.10;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='papergrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papergrain)' opacity='.25'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply}
+.bmn-dialog{position:relative;isolation:isolate;width:min(560px,100%);max-height:min(91dvh,950px);overflow:auto;background-color:#f3ead8;background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(223,207,177,.10)),url("img/notebook-paper.webp");background-size:cover,256px 256px;background-repeat:no-repeat,repeat;background-blend-mode:normal,multiply;border:1px solid #d8c9ad;border-radius:9px;color:var(--bm-ink);box-shadow:0 24px 78px rgba(4,14,16,.42),0 7px 0 -3px #dfd1b7,0 11px 0 -5px #c6b38e,inset 0 0 0 1px rgba(255,255,255,.5)}
+.bmn-dialog:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.14;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='papergrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papergrain)' opacity='.25'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply}
 .bmn-dialog>*{position:relative;z-index:1}
-.bmn-notebook-binding{position:absolute!important;left:0;top:0;bottom:0;width:54px;height:100%;object-fit:fill;object-position:left top;z-index:4!important;pointer-events:none;border-radius:9px 0 0 9px}
+.bmn-notebook-binding{position:absolute!important;left:0;top:0;bottom:0;width:60px;height:100%;object-fit:fill;object-position:left top;z-index:4!important;pointer-events:none;border-radius:9px 0 0 9px;filter:drop-shadow(2px 0 4px rgba(65,42,17,.22))}
 .bmn-notebook-postit{position:absolute;right:72px;top:3px;width:66px;height:auto;z-index:3;transform:rotate(5deg);filter:drop-shadow(0 5px 4px rgba(65,45,20,.24));pointer-events:none}
 .bmn-dialog-head{position:relative;padding:25px 124px 18px 70px;border-bottom:1px solid rgba(176,153,112,.48);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0))}
 .bmn-dialog-head>div:first-child{min-width:0;padding-left:0}
@@ -185,7 +185,7 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
 .bmn-audio-wave i:nth-child(4){height:23px}
 .bmn-field label{color:#68736a;letter-spacing:.12em}
 .bmn-field textarea,.bmn-field input,.bmn-field select,.bmn-search,.bmn-filter{background-color:rgba(255,253,247,.86);border-color:#d5c9b5;border-radius:5px;box-shadow:inset 0 1px 2px rgba(70,55,31,.035)}
-.bmn-field textarea{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(162,144,108,.11) 27px 28px);background-position:0 8px;background-size:100% 28px;padding-top:12px}
+.bmn-field textarea{background-image:linear-gradient(to right,transparent 0 29px,rgba(183,103,84,.32) 29px 30px,transparent 30px),repeating-linear-gradient(to bottom,transparent 0 27px,rgba(142,155,153,.18) 27px 28px);background-position:0 0,0 8px;background-size:100% 100%,100% 28px;padding:12px 12px 11px 40px}
 .bmn-record-box{background:linear-gradient(145deg,#fbf3e3,#f0e5d1);border:1px solid #d5b879;border-radius:8px;box-shadow:0 3px 12px rgba(105,75,33,.09),inset 0 1px 0 rgba(255,255,255,.85);padding:18px}
 .bmn-record-actions .bmn-start{border:1px solid #e6b46a;border-radius:999px;background:linear-gradient(115deg,#a74e2d,#71331f);color:#fff6e7;padding:12px 18px;font-size:13px;font-weight:800;box-shadow:0 4px 12px rgba(130,58,30,.2),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .16s,box-shadow .16s,background .16s}
 .bmn-record-actions .bmn-start:hover{transform:translateY(-1px);background:linear-gradient(115deg,#bd6136,#823a23);box-shadow:0 6px 17px rgba(130,58,30,.28)}
@@ -525,7 +525,7 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
     const wrap=document.createElement('div');wrap.className='bmn-backdrop';wrap.setAttribute('role','presentation');
     wrap.innerHTML=`
       <section class="bmn-dialog" role="dialog" aria-modal="true" aria-labelledby="bmn-dialog-title">
-        <img class="bmn-notebook-binding" src="img/notebook-binding.webp" alt="" aria-hidden="true" />
+        <img class="bmn-notebook-binding" src="img/notebook-binding.svg" alt="" aria-hidden="true" />
         <div class="bmn-dialog-head"><img class="bmn-notebook-postit" src="img/notebook-postit.webp" alt="" aria-hidden="true" /><div><div class="bmn-eyebrow">BERGET MUSEUM / FAMILY COLLECTION</div><h2 id="bmn-dialog-title">${isNew?'Add to the story':'Edit this contribution'}</h2></div><button class="bmn-x" type="button" aria-label="Close">${glyph.close}</button></div>
         <div class="bmn-context"><span>Attached to</span><strong class="bmn-context-target"></strong></div>
         <form><div class="bmn-body">
