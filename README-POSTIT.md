@@ -37,6 +37,7 @@ In the Netlify owner dashboard:
 
 - **`index.html`**: tiny POST-IT Mode control in desktop and mobile menus; hidden, real HTML form Netlify registers on deploy; exhibit anchors and original museum retained.
 - **`postit-mode.js`**: written/audio contribution editor, 3-minute recorder, local draft backup, private Netlify Forms POST, failure/retry state and confirmation; local draft review and portable backup import/export.
+- **`img/notebook-binding.webp`**, **`img/notebook-paper.webp`**, and **`img/notebook-postit.webp`**: generated visual assets used by the live modal for the brass spiral, paper grain, and folded sticky note.
 - **`README-POSTIT.md`**: this deployment guide.
 
 ## Deployment

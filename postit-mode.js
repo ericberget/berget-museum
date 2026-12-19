@@ -152,18 +152,17 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
 @media(max-width:650px){.bmn-note{width:176px;padding:20px 13px 13px}.bmn-note-text{font-size:15px}.bmn-dialog-head,.bmn-body,.bmn-dialog-foot,.bmn-context{padding-left:18px;padding-right:18px}.bmn-privacy{padding-left:18px;padding-right:18px}.bmn-field-row{grid-template-columns:1fr;gap:0}.bmn-tip{bottom:62px;left:12px;right:12px;transform:none;max-width:none;font-size:10px}.bmn-mode-indicator{right:12px;bottom:12px}.bmn-admin-head{padding:17px 16px}.bmn-admin h2{font-size:27px}.bmn-admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bmn-stat{padding:11px 15px}.bmn-toolbar,.bmn-results{padding:12px}.bmn-card{grid-template-columns:66px minmax(0,1fr);gap:11px;padding:11px}.bmn-card-img,.bmn-card-placeholder{width:66px;height:78px}.bmn-card h3{font-size:18px}.bmn-admin-foot{padding:10px 15px}.bmn-toolbar .bmn-search{flex-basis:100%;max-width:none}}
 @media(prefers-reduced-motion:reduce){#bmn-root *{transition:none!important;animation:none!important}}
 
-/* FAMILY CONTRIBUTION DIALOG — a family-history spiral notebook. */
-.bmn-dialog{position:relative;isolation:isolate;background-color:#f3eee3;background-image:linear-gradient(135deg,rgba(255,255,255,.38),rgba(226,215,193,.12));border:1px solid #e2d7c4;border-radius:9px;box-shadow:0 24px 78px rgba(4,14,16,.42),inset 0 0 0 1px rgba(255,255,255,.48)}
-.bmn-dialog:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.14;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='papergrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papergrain)' opacity='.25'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply}
-.bmn-dialog:after{content:"";position:absolute;z-index:2;pointer-events:none;left:0;top:0;bottom:0;width:37px;border-right:1px solid #cbbda4;background:radial-gradient(ellipse 9px 14px at 18px 22px,transparent 0 37%,#5b472d 41% 47%,#d9b96f 52% 64%,#89683a 69% 75%,transparent 80%) 0 0/36px 52px repeat-y,linear-gradient(90deg,rgba(104,78,42,.12),transparent 90%)}
+/* FAMILY CONTRIBUTION DIALOG — the generated spiral-notebook concept, built around live controls. */
+.bmn-dialog{position:relative;isolation:isolate;width:min(560px,100%);max-height:min(91dvh,950px);overflow:auto;background-color:#f3ead8;background-image:linear-gradient(135deg,rgba(255,255,255,.28),rgba(223,207,177,.10)),url("img/notebook-paper.webp");background-size:cover,220px 220px;background-repeat:no-repeat,repeat;background-blend-mode:normal,multiply;border:1px solid #d8c9ad;border-radius:9px;color:var(--bm-ink);box-shadow:0 24px 78px rgba(4,14,16,.42),0 7px 0 -3px #dfd1b7,0 11px 0 -5px #c6b38e,inset 0 0 0 1px rgba(255,255,255,.5)}
+.bmn-dialog:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.10;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='papergrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papergrain)' opacity='.25'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply}
 .bmn-dialog>*{position:relative;z-index:1}
-.bmn-dialog-head{position:relative;padding:25px 112px 18px 54px;border-bottom:1px solid #d9cebb;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.bmn-notebook-binding{position:absolute!important;left:0;top:0;bottom:0;width:54px;height:100%;object-fit:fill;object-position:left top;z-index:4!important;pointer-events:none;border-radius:9px 0 0 9px}
+.bmn-notebook-postit{position:absolute;right:72px;top:3px;width:66px;height:auto;z-index:3;transform:rotate(5deg);filter:drop-shadow(0 5px 4px rgba(65,45,20,.24));pointer-events:none}
+.bmn-dialog-head{position:relative;padding:25px 124px 18px 70px;border-bottom:1px solid rgba(176,153,112,.48);background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0))}
 .bmn-dialog-head>div:first-child{min-width:0;padding-left:0}
-.bmn-dialog-head:before{content:"";position:absolute;right:72px;top:8px;width:35px;height:40px;clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%);background:linear-gradient(135deg,transparent 0 79%,#d3b25f 79% 100%),linear-gradient(145deg,#f6df91,#e9c96e);border:1px solid #c9a84f;filter:drop-shadow(2px 4px 3px rgba(69,53,24,.24));transform:rotate(7deg);pointer-events:none}
-.bmn-dialog-head:after{content:"";position:absolute;right:79px;top:18px;width:20px;height:20px;transform:rotate(7deg);background:repeating-linear-gradient(to bottom,transparent 0 5px,rgba(122,94,43,.52) 5px 6px);pointer-events:none}
 .bmn-dialog h2{font-size:32px;line-height:1.08;letter-spacing:-.035em}
-.bmn-context{background:rgba(222,212,192,.36);border-bottom:1px solid rgba(201,188,162,.58);padding:13px 24px 13px 52px}
-.bmn-body{padding:24px 24px 14px 52px}
+.bmn-context{background:rgba(222,212,192,.30);border-bottom:1px solid rgba(201,188,162,.58);padding:13px 24px 13px 70px}
+.bmn-body{padding:24px 24px 14px 70px}
 .bmn-mode-choices{gap:10px;margin-bottom:22px}
 .bmn-mode-choices button{min-height:64px;padding:12px 13px;border-radius:6px;background:rgba(255,253,247,.76);border-color:#d6cbb8;box-shadow:0 1px 1px rgba(61,49,30,.04);transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}
 .bmn-mode-choices button[aria-pressed="true"]:not([data-mode="audio"]){background:linear-gradient(135deg,#f3e7c8,#eee0ba);border-color:#b59a5a;box-shadow:inset 0 0 0 1px rgba(169,140,73,.18),0 2px 5px rgba(71,57,31,.08)}
@@ -185,21 +184,21 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
 .bmn-audio-wave i:nth-child(3),.bmn-audio-wave i:nth-child(5){height:17px}
 .bmn-audio-wave i:nth-child(4){height:23px}
 .bmn-field label{color:#68736a;letter-spacing:.12em}
-.bmn-field textarea,.bmn-field input,.bmn-field select,.bmn-search,.bmn-filter{background-color:rgba(255,253,247,.88);border-color:#d5c9b5;border-radius:5px;box-shadow:inset 0 1px 2px rgba(70,55,31,.035)}
-.bmn-field textarea{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(162,144,108,.105) 27px 28px);background-position:0 8px;background-size:100% 28px;padding-top:12px}
+.bmn-field textarea,.bmn-field input,.bmn-field select,.bmn-search,.bmn-filter{background-color:rgba(255,253,247,.86);border-color:#d5c9b5;border-radius:5px;box-shadow:inset 0 1px 2px rgba(70,55,31,.035)}
+.bmn-field textarea{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(162,144,108,.11) 27px 28px);background-position:0 8px;background-size:100% 28px;padding-top:12px}
 .bmn-record-box{background:linear-gradient(145deg,#fbf3e3,#f0e5d1);border:1px solid #d5b879;border-radius:8px;box-shadow:0 3px 12px rgba(105,75,33,.09),inset 0 1px 0 rgba(255,255,255,.85);padding:18px}
 .bmn-record-actions .bmn-start{border:1px solid #e6b46a;border-radius:999px;background:linear-gradient(115deg,#a74e2d,#71331f);color:#fff6e7;padding:12px 18px;font-size:13px;font-weight:800;box-shadow:0 4px 12px rgba(130,58,30,.2),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .16s,box-shadow .16s,background .16s}
 .bmn-record-actions .bmn-start:hover{transform:translateY(-1px);background:linear-gradient(115deg,#bd6136,#823a23);box-shadow:0 6px 17px rgba(130,58,30,.28)}
 .bmn-record-actions .bmn-start svg{width:18px;height:18px;vertical-align:-4px;margin-right:5px}
 .bmn-record-actions .bmn-stop{border-radius:999px;padding:11px 16px}
 .bmn-record-help{color:#776a55;line-height:1.5}
-.bmn-privacy{color:#74786d;padding-left:52px}
-.bmn-send-help{padding-left:52px}
-.bmn-dialog-foot{background:rgba(223,214,196,.25);border-top-color:#d9cebb;padding:16px 24px 19px 52px}
+.bmn-privacy{color:#74786d;padding-left:70px}
+.bmn-send-help{padding-left:70px}
+.bmn-dialog-foot{background:rgba(223,214,196,.25);border-top-color:rgba(176,153,112,.48);padding:16px 24px 19px 70px}
 .bmn-primary{border-radius:5px;box-shadow:0 2px 5px rgba(20,45,49,.12);transition:background .15s,transform .15s,box-shadow .15s}
 .bmn-primary:hover{box-shadow:0 4px 10px rgba(20,45,49,.16);transform:translateY(-1px)}
 .bmn-secondary{border-radius:5px;background:rgba(255,253,247,.28)}
-@media(max-width:650px){.bmn-dialog:after{width:29px;background-size:29px 48px,29px 48px}.bmn-dialog-head{padding:20px 88px 15px 42px}.bmn-dialog-head:before{right:57px;top:8px;width:29px;height:33px}.bmn-dialog-head:after{right:63px;top:16px;width:17px;height:17px}.bmn-dialog h2{font-size:27px}.bmn-context{padding-left:40px;padding-right:16px}.bmn-body{padding:20px 16px 12px 40px}.bmn-dialog-foot{padding-left:40px;padding-right:16px}.bmn-privacy,.bmn-send-help{padding-left:40px;padding-right:16px}.bmn-mode-choices{gap:7px}.bmn-mode-choices button{min-height:56px;padding:10px 7px;font-size:11px}.bmn-audio-wave{display:none}.bmn-choice-copy small{font-size:7px}.bmn-audio-mic{width:31px;height:31px}.bmn-dialog-foot{gap:8px}}
+@media(max-width:650px){.bmn-notebook-binding{width:39px}.bmn-notebook-postit{right:62px;top:4px;width:53px}.bmn-dialog-head{padding:20px 105px 15px 51px}.bmn-dialog h2{font-size:27px}.bmn-context{padding-left:51px;padding-right:16px}.bmn-body{padding:20px 16px 12px 51px}.bmn-dialog-foot{padding:14px 16px 17px 51px}.bmn-privacy,.bmn-send-help{padding-left:51px;padding-right:16px}.bmn-mode-choices{gap:7px}.bmn-mode-choices button{min-height:56px;padding:10px 7px;font-size:11px}.bmn-audio-wave{display:none}.bmn-choice-copy small{font-size:7px}.bmn-audio-mic{width:31px;height:31px}.bmn-dialog-foot{gap:8px}}
 
 
 `;
@@ -526,7 +525,8 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
     const wrap=document.createElement('div');wrap.className='bmn-backdrop';wrap.setAttribute('role','presentation');
     wrap.innerHTML=`
       <section class="bmn-dialog" role="dialog" aria-modal="true" aria-labelledby="bmn-dialog-title">
-        <div class="bmn-dialog-head"><div><div class="bmn-eyebrow">BERGET MUSEUM / FAMILY COLLECTION</div><h2 id="bmn-dialog-title">${isNew?'Add to the story':'Edit this contribution'}</h2></div><button class="bmn-x" type="button" aria-label="Close">${glyph.close}</button></div>
+        <img class="bmn-notebook-binding" src="img/notebook-binding.webp" alt="" aria-hidden="true" />
+        <div class="bmn-dialog-head"><img class="bmn-notebook-postit" src="img/notebook-postit.webp" alt="" aria-hidden="true" /><div><div class="bmn-eyebrow">BERGET MUSEUM / FAMILY COLLECTION</div><h2 id="bmn-dialog-title">${isNew?'Add to the story':'Edit this contribution'}</h2></div><button class="bmn-x" type="button" aria-label="Close">${glyph.close}</button></div>
         <div class="bmn-context"><span>Attached to</span><strong class="bmn-context-target"></strong></div>
         <form><div class="bmn-body">
           <div class="bmn-mode-choices" role="group" aria-label="Contribution type"><button type="button" data-mode="text" aria-pressed="true"><span class="bmn-choice-icon">${glyph.pen}</span><span class="bmn-choice-copy"><strong>Write a note</strong><small>LEAVE A WRITTEN MEMORY</small></span></button><button type="button" data-mode="audio" aria-pressed="false"><span class="bmn-audio-mic">${glyph.microphone}</span><span class="bmn-choice-copy"><strong>Record a story</strong><small>SHARE YOUR VOICE</small></span><span class="bmn-audio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></div>
