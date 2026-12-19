@@ -144,8 +144,12 @@
 .bmn-empty{text-align:center;padding:65px 20px;color:#677a75}
 .bmn-empty b{font:normal 25px Georgia,serif;color:#3a5354;display:block;margin-bottom:9px}
 .bmn-admin-foot{padding:12px 25px;background:#eae4d7;border-top:1px solid #d3cab9;font-size:10px;color:#6d766f;display:flex;align-items:center;justify-content:space-between;gap:20px}
-body.bmn-placement-on{cursor:crosshair!important}
-@media(max-width:650px){.bmn-note{width:176px;padding:20px 13px 13px}.bmn-note-text{font-size:15px}.bmn-dialog-head,.bmn-body,.bmn-dialog-foot,.bmn-context{padding-left:18px;padding-right:18px}.bmn-privacy{padding-left:18px;padding-right:18px}.bmn-field-row{grid-template-columns:1fr;gap:0}.bmn-tip{bottom:10px;font-size:10px}.bmn-admin-head{padding:17px 16px}.bmn-admin h2{font-size:27px}.bmn-admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bmn-stat{padding:11px 15px}.bmn-toolbar,.bmn-results{padding:12px}.bmn-card{grid-template-columns:66px minmax(0,1fr);gap:11px;padding:11px}.bmn-card-img,.bmn-card-placeholder{width:66px;height:78px}.bmn-card h3{font-size:18px}.bmn-admin-foot{padding:10px 15px}.bmn-toolbar .bmn-search{flex-basis:100%;max-width:none}}
+.bmn-mode-indicator{position:fixed;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #b99345;border-radius:999px;background:#1b373e;color:#f2d16f;box-shadow:0 8px 22px #0003;font-size:11px;font-weight:700;letter-spacing:.01em;pointer-events:auto;z-index:12;cursor:pointer;transition:background .15s,border-color .15s}
+.bmn-mode-indicator:hover{background:#25464c;border-color:#e5bd56}
+.bmn-mode-dot{width:7px;height:7px;flex:none;border-radius:50%;background:#e5bd56;box-shadow:0 0 0 3px #e5bd5626}
+.bmn-mode-exit{font-size:15px;line-height:1;color:#e8d8ad;margin-left:2px}
+body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3h24v20l-8 7H4z' fill='%23f2d16f' stroke='%23a27c2b' stroke-width='1.4'/%3E%3Cpath d='M20 23h8l-8 7z' fill='%23d7b45c'/%3E%3Cpath d='M9 10h14M9 15h12M9 20h9' stroke='%238b713c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 4 4,crosshair!important}
+@media(max-width:650px){.bmn-note{width:176px;padding:20px 13px 13px}.bmn-note-text{font-size:15px}.bmn-dialog-head,.bmn-body,.bmn-dialog-foot,.bmn-context{padding-left:18px;padding-right:18px}.bmn-privacy{padding-left:18px;padding-right:18px}.bmn-field-row{grid-template-columns:1fr;gap:0}.bmn-tip{bottom:62px;left:12px;right:12px;transform:none;max-width:none;font-size:10px}.bmn-mode-indicator{right:12px;bottom:12px}.bmn-admin-head{padding:17px 16px}.bmn-admin h2{font-size:27px}.bmn-admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bmn-stat{padding:11px 15px}.bmn-toolbar,.bmn-results{padding:12px}.bmn-card{grid-template-columns:66px minmax(0,1fr);gap:11px;padding:11px}.bmn-card-img,.bmn-card-placeholder{width:66px;height:78px}.bmn-card h3{font-size:18px}.bmn-admin-foot{padding:10px 15px}.bmn-toolbar .bmn-search{flex-basis:100%;max-width:none}}
 @media(prefers-reduced-motion:reduce){#bmn-root *{transition:none!important;animation:none!important}}
 `;
   document.head.appendChild(style);
@@ -155,6 +159,7 @@ body.bmn-placement-on{cursor:crosshair!important}
   root.innerHTML = `
     <div class="bmn-note-layer" aria-label="Museum suggestions"></div>
     <div class="bmn-tip"><span>${glyph.note}</span><span>Choose a photograph or exhibit to write a note or record a story.</span><button type="button" aria-label="Dismiss hint">${glyph.close}</button></div>
+    <button type="button" class="bmn-mode-indicator" aria-label="Turn off POST-IT Mode" aria-live="polite" hidden><span class="bmn-mode-dot" aria-hidden="true"></span><span>POST-IT Mode On</span><span class="bmn-mode-exit" aria-hidden="true">×</span></button>
     <div class="bmn-dock"><button type="button" class="bmn-float-toggle">Edit Suggestions</button><button type="button" class="bmn-float-review">Review</button></div>
     <input type="file" class="bmn-import" accept=".json,application/json" aria-label="Import museum contributions" hidden />
     <div class="bmn-toast" role="status" hidden></div>`;
@@ -162,10 +167,12 @@ body.bmn-placement-on{cursor:crosshair!important}
 
   const layer = root.querySelector('.bmn-note-layer');
   const tip = root.querySelector('.bmn-tip');
+  const modeIndicator = root.querySelector('.bmn-mode-indicator');
   const uploader = root.querySelector('.bmn-import');
   const menuToggles = Array.from(document.querySelectorAll('[data-berget-postit-toggle]'));
   if (menuToggles.length) root.classList.add('bmn-uses-menu');
   const toggleButtons = menuToggles.length ? menuToggles : [root.querySelector('.bmn-float-toggle')];
+  modeIndicator.addEventListener('click',()=>setActive(false));
   let active = false;
   let modal = null;
   let admin = null;
@@ -331,10 +338,11 @@ body.bmn-placement-on{cursor:crosshair!important}
   }
   function setActive(on) {
     active=!!on;root.classList.toggle('bmn-enabled',active);document.body.classList.toggle('bmn-placement-on',active);
+    modeIndicator.hidden=!active;
     for(const button of toggleButtons){
-      button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'Exit POST-IT Mode':'POST-IT Mode');
+      button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'Turn off POST-IT Mode':'Turn on POST-IT Mode');
       const label=button.querySelector('[data-berget-postit-label]');
-      if(label)label.textContent=active?'Exit POST-IT Mode':'POST-IT Mode';
+      if(label)label.textContent='POST-IT Mode';
       const status=button.querySelector('[data-berget-postit-status]');if(status)status.textContent=active?'On':'Off';
     }
     render();closeMenus();
