@@ -168,18 +168,19 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
 .bmn-mode-choices button{min-height:64px;padding:12px 13px;border-radius:6px;background:rgba(255,255,252,.86);border-color:#d7d4c9;box-shadow:0 1px 1px rgba(40,49,42,.04);transition:background .16s,border-color .16s,box-shadow .16s,transform .16s;font-family:var(--sans)}
 .bmn-mode-choices button[aria-pressed="true"]:not([data-mode="audio"]){background:linear-gradient(135deg,#f2eedf,#ece9db);border-color:#b59a5a;box-shadow:inset 0 0 0 1px rgba(169,140,73,.14),0 2px 5px rgba(71,57,31,.06)}
 .bmn-mode-choices button[data-mode="text"]{justify-content:flex-start;text-align:left}
-.bmn-mode-choices button[data-mode="audio"]{position:relative;overflow:hidden;justify-content:flex-start;text-align:left;gap:11px;border:1px solid #d5a66b;background:linear-gradient(115deg,#985033 0%,#783d2a 58%,#563027 100%);color:#fff4e4;box-shadow:0 4px 13px rgba(113,51,30,.16),inset 0 1px 0 rgba(255,255,255,.18)}
-.bmn-mode-choices button[data-mode="audio"]:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 15% 50%,rgba(255,207,117,.20),transparent 55%);opacity:.9}
-.bmn-mode-choices button[data-mode="audio"]:hover,.bmn-mode-choices button[data-mode="audio"][aria-pressed="true"]{background:linear-gradient(115deg,#ad5c38 0%,#88482f 58%,#653728 100%);border-color:#e7c17d;box-shadow:0 0 0 2px rgba(232,177,82,.18),0 6px 19px rgba(113,51,30,.22),inset 0 1px 0 rgba(255,255,255,.2);transform:translateY(-1px)}
+.bmn-mode-choices button[data-mode="audio"]{position:relative;overflow:hidden;justify-content:flex-start;text-align:left;gap:11px;border:1px solid #d7d4c9;background:rgba(255,255,252,.86);color:#293c3d;box-shadow:0 1px 1px rgba(40,49,42,.04)}
+.bmn-mode-choices button[data-mode="audio"]:before{content:none}
+.bmn-mode-choices button[data-mode="audio"]:hover{background:linear-gradient(135deg,#f2eedf,#ece9db);border-color:#b59a5a;box-shadow:0 2px 5px rgba(71,57,31,.06);transform:translateY(-1px)}
+.bmn-mode-choices button[data-mode="audio"][aria-pressed="true"]{background:linear-gradient(135deg,#f2eedf,#ece9db);border-color:#b59a5a;color:#293c3d;box-shadow:inset 0 0 0 1px rgba(169,140,73,.14),0 2px 5px rgba(71,57,31,.06)}
 .bmn-choice-icon{display:grid;place-items:center;width:28px;height:28px;flex:none;color:#314b4b}
 .bmn-choice-icon svg{width:23px;height:23px}
 .bmn-choice-copy{display:grid;gap:3px;min-width:0}
 .bmn-choice-copy strong{font-family:var(--sans);font-size:13px;line-height:1.15;font-weight:650}
 .bmn-choice-copy small{font-family:var(--mono);font-size:8px;line-height:1.2;letter-spacing:.11em;font-weight:500;opacity:.78}
-.bmn-audio-mic{position:relative;z-index:1;display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid rgba(255,226,175,.48);border-radius:50%;background:rgba(255,226,175,.12);color:#ffe7b9;box-shadow:0 0 0 4px rgba(255,221,161,.055)}
+.bmn-audio-mic{position:relative;z-index:1;display:grid;place-items:center;width:37px;height:37px;flex:none;border:1px solid #d8d6cc;border-radius:50%;background:#f1f0e9;color:#536b69;box-shadow:none}.bmn-mode-choices button[data-mode="audio"][aria-pressed="true"] .bmn-audio-mic{border-color:#c9b989;background:#e7e2d2;color:#344d4d}
 .bmn-audio-mic svg{width:22px;height:22px}
-.bmn-audio-wave{position:relative;z-index:1;display:flex;align-items:center;gap:2px;height:24px;margin-left:auto;opacity:.75}
-.bmn-audio-wave i{display:block;width:2px;border-radius:2px;background:#f5d69c}
+.bmn-audio-wave{position:relative;z-index:1;display:flex;align-items:center;gap:2px;height:24px;margin-left:auto;opacity:.7}.bmn-mode-choices button[data-mode="audio"][aria-pressed="true"] .bmn-audio-wave i{background:#8b6b43}
+.bmn-audio-wave i{display:block;width:2px;border-radius:2px;background:#83908a}
 .bmn-audio-wave i:nth-child(1),.bmn-audio-wave i:nth-child(7){height:6px}
 .bmn-audio-wave i:nth-child(2),.bmn-audio-wave i:nth-child(6){height:12px}
 .bmn-audio-wave i:nth-child(3),.bmn-audio-wave i:nth-child(5){height:17px}
@@ -528,10 +529,10 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
         <div class="bmn-dialog-head"><div><div class="bmn-eyebrow">BERGET MUSEUM / FAMILY COLLECTION</div><h2 id="bmn-dialog-title">${isNew?'Add to the story':'Edit this contribution'}</h2></div><button class="bmn-x" type="button" aria-label="Close">${glyph.close}</button></div>
         <div class="bmn-context"><span>Attached to</span><strong class="bmn-context-target"></strong></div>
         <form><div class="bmn-body">
-          <div class="bmn-mode-choices" role="group" aria-label="Contribution type"><button type="button" data-mode="text" aria-pressed="true"><span class="bmn-choice-icon">${glyph.pen}</span><span class="bmn-choice-copy"><strong>Write a note</strong><small>LEAVE A WRITTEN MEMORY</small></span></button><button type="button" data-mode="audio" aria-pressed="false"><span class="bmn-audio-mic">${glyph.microphone}</span><span class="bmn-choice-copy"><strong>Record a story</strong><small>SHARE YOUR VOICE</small></span><span class="bmn-audio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></div>
-          <div data-panel="text"><div class="bmn-field"><label for="bmn-body-text">Your note</label><textarea id="bmn-body-text" maxlength="750" placeholder="I remember… / Who was… / This may have been…"></textarea></div>
+          <div class="bmn-mode-choices" role="tablist" aria-label="Contribution type"><button type="button" role="tab" id="bmn-tab-text" aria-controls="bmn-panel-text" aria-selected="true" tabindex="0" data-mode="text" aria-pressed="true"><span class="bmn-choice-icon">${glyph.pen}</span><span class="bmn-choice-copy"><strong>Write a note</strong><small>LEAVE A WRITTEN MEMORY</small></span></button><button type="button" role="tab" id="bmn-tab-audio" aria-controls="bmn-panel-audio" aria-selected="false" tabindex="-1" data-mode="audio" aria-pressed="false"><span class="bmn-audio-mic">${glyph.microphone}</span><span class="bmn-choice-copy"><strong>Record a story</strong><small>SHARE YOUR VOICE</small></span><span class="bmn-audio-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></button></div>
+          <div id="bmn-panel-text" role="tabpanel" aria-labelledby="bmn-tab-text" data-panel="text"><div class="bmn-field"><label for="bmn-body-text">Your note</label><textarea id="bmn-body-text" maxlength="750" placeholder="I remember… / Who was… / This may have been…"></textarea></div>
             <div class="bmn-field"><label for="bmn-note-kind">Type of suggestion</label><select id="bmn-note-kind"><option value="memory">Family memory</option><option value="question">Question</option><option value="detail">Correction or detail</option></select></div></div>
-          <div data-panel="audio" hidden><div class="bmn-field"><label for="bmn-audio-title">Story title (optional)</label><input id="bmn-audio-title" maxlength="100" placeholder="What I remember about this picture" /></div>
+          <div id="bmn-panel-audio" role="tabpanel" aria-labelledby="bmn-tab-audio" data-panel="audio" hidden><div class="bmn-field"><label for="bmn-audio-title">Story title (optional)</label><input id="bmn-audio-title" maxlength="100" placeholder="What I remember about this picture" /></div>
             <div class="bmn-record-box"><div class="bmn-record-actions"><button type="button" class="bmn-start">${glyph.microphone} Start recording</button><button type="button" class="bmn-stop" hidden>Stop recording</button><span class="bmn-live" hidden>Recording <span class="bmn-clock">0:00</span></span></div>
               <div class="bmn-record-status" aria-live="polite">Record up to three minutes, or upload an existing voice memo.</div><div class="bmn-preview"></div>
               <div class="bmn-audio-file"><label for="bmn-audio-upload">Or choose an audio file</label><input id="bmn-audio-upload" type="file" accept="audio/*" /></div></div>
@@ -552,11 +553,26 @@ body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/s
     function clearClock(){if(clock){clearInterval(clock);clock=null;}}
     function cancelRecorder(){clearClock();if(recorder&&recorder.state==='recording'){recorder.onstop=null;recorder.ondataavailable=null;try{recorder.stop();}catch(_){}}recorder=null;stopTracks();}
     function switchMode(mode){currentMode=mode;
-      for(const button of wrap.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
+      for(const button of wrap.querySelectorAll('[data-mode]')){
+        const selected=button.dataset.mode===mode;
+        button.setAttribute('aria-pressed',String(selected));
+        button.setAttribute('aria-selected',String(selected));
+        button.tabIndex=selected?0:-1;
+      }
       for(const panel of wrap.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==mode;
-      saveButton.textContent=mode==='audio'?'Send to Eric':'Send to Eric';
+      saveButton.textContent='Send to Eric';
     }
-    wrap.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{if(recorder?.state==='recording')return;switchMode(button.dataset.mode);}));
+    wrap.querySelectorAll('[data-mode]').forEach(button=>{
+      button.addEventListener('click',()=>{if(recorder?.state==='recording')return;switchMode(button.dataset.mode);});
+      button.addEventListener('keydown',e=>{
+        if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+        e.preventDefault();
+        if(recorder?.state==='recording')return;
+        const next=button.dataset.mode==='text'?'audio':'text';
+        switchMode(next);
+        wrap.querySelector('[data-mode="'+next+'"]').focus();
+      });
+    });
     switchMode(currentMode);
     wrap.querySelector('.bmn-x').addEventListener('click',closeEditor);
     wrap.addEventListener('pointerdown',e=>{if(e.target===wrap)closeEditor();});
