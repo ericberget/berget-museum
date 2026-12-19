@@ -151,6 +151,32 @@
 body.bmn-placement-on main,body.bmn-placement-on main *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3h24v20l-8 7H4z' fill='%23f2d16f' stroke='%23a27c2b' stroke-width='1.4'/%3E%3Cpath d='M20 23h8l-8 7z' fill='%23d7b45c'/%3E%3Cpath d='M9 10h14M9 15h12M9 20h9' stroke='%238b713c' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 4 4,crosshair!important}
 @media(max-width:650px){.bmn-note{width:176px;padding:20px 13px 13px}.bmn-note-text{font-size:15px}.bmn-dialog-head,.bmn-body,.bmn-dialog-foot,.bmn-context{padding-left:18px;padding-right:18px}.bmn-privacy{padding-left:18px;padding-right:18px}.bmn-field-row{grid-template-columns:1fr;gap:0}.bmn-tip{bottom:62px;left:12px;right:12px;transform:none;max-width:none;font-size:10px}.bmn-mode-indicator{right:12px;bottom:12px}.bmn-admin-head{padding:17px 16px}.bmn-admin h2{font-size:27px}.bmn-admin-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bmn-stat{padding:11px 15px}.bmn-toolbar,.bmn-results{padding:12px}.bmn-card{grid-template-columns:66px minmax(0,1fr);gap:11px;padding:11px}.bmn-card-img,.bmn-card-placeholder{width:66px;height:78px}.bmn-card h3{font-size:18px}.bmn-admin-foot{padding:10px 15px}.bmn-toolbar .bmn-search{flex-basis:100%;max-width:none}}
 @media(prefers-reduced-motion:reduce){#bmn-root *{transition:none!important;animation:none!important}}
+
+/* FAMILY CONTRIBUTION DIALOG — warm archival paper, tactile but restrained. */
+.bmn-dialog{position:relative;isolation:isolate;background-color:#f3eee3;background-image:linear-gradient(135deg,rgba(255,255,255,.34),rgba(226,215,193,.10));border:1px solid #e2d7c4;border-radius:9px;box-shadow:0 24px 78px rgba(4,14,16,.42),inset 0 0 0 1px rgba(255,255,255,.48)}
+.bmn-dialog:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.13;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='papergrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23papergrain)' opacity='.25'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:multiply}
+.bmn-dialog>*{position:relative;z-index:1}
+.bmn-dialog-head{position:relative;padding:25px 27px 18px 88px;border-bottom:1px solid #d9cebb;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0))}
+.bmn-dialog-head>div:first-child{min-width:0;padding-left:0}
+.bmn-dialog-head:before{content:"";position:absolute;left:25px;top:22px;width:43px;height:48px;clip-path:polygon(0 0,100% 0,100% 82%,82% 100%,0 100%);background:linear-gradient(135deg,transparent 0 79%,#d3b25f 79% 100%),linear-gradient(145deg,#f6df91,#e9c96e);border:1px solid #c9a84f;filter:drop-shadow(2px 4px 3px rgba(69,53,24,.24));transform:rotate(-7deg);pointer-events:none}
+.bmn-dialog-head:after{content:"";position:absolute;left:34px;top:34px;width:24px;height:23px;transform:rotate(-7deg);background:repeating-linear-gradient(to bottom,transparent 0 6px,rgba(122,94,43,.52) 6px 7px);pointer-events:none}
+.bmn-dialog h2{font-size:32px;line-height:1.08;letter-spacing:-.035em}
+.bmn-context{background:rgba(222,212,192,.36);border-bottom:1px solid rgba(201,188,162,.58);padding-top:13px;padding-bottom:13px}
+.bmn-body{padding-top:24px;padding-bottom:14px}
+.bmn-mode-choices{gap:10px;margin-bottom:22px}
+.bmn-mode-choices button{min-height:52px;padding:13px 11px;border-radius:5px;background:rgba(255,253,247,.68);border-color:#d6cbb8;box-shadow:0 1px 1px rgba(61,49,30,.04);transition:background .16s,border-color .16s,box-shadow .16s}
+.bmn-mode-choices button[aria-pressed="true"]{background:linear-gradient(135deg,#f3e7c8,#eee0ba);border-color:#b59a5a;box-shadow:inset 0 0 0 1px rgba(169,140,73,.18),0 2px 5px rgba(71,57,31,.08)}
+.bmn-field label{color:#68736a;letter-spacing:.12em}
+.bmn-field textarea,.bmn-field input,.bmn-field select,.bmn-search,.bmn-filter{background-color:rgba(255,253,247,.88);border-color:#d5c9b5;border-radius:5px;box-shadow:inset 0 1px 2px rgba(70,55,31,.035)}
+.bmn-field textarea{background-image:repeating-linear-gradient(to bottom,transparent 0 27px,rgba(162,144,108,.105) 27px 28px);background-position:0 8px;background-size:100% 28px;padding-top:12px}
+.bmn-record-box{background:rgba(250,247,238,.78);border-color:#cfc1a4;border-radius:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.bmn-privacy{color:#74786d}
+.bmn-dialog-foot{background:rgba(223,214,196,.25);border-top-color:#d9cebb;padding-top:16px;padding-bottom:19px}
+.bmn-primary{border-radius:5px;box-shadow:0 2px 5px rgba(20,45,49,.12);transition:background .15s,transform .15s,box-shadow .15s}
+.bmn-primary:hover{box-shadow:0 4px 10px rgba(20,45,49,.16);transform:translateY(-1px)}
+.bmn-secondary{border-radius:5px;background:rgba(255,253,247,.28)}
+@media(max-width:650px){.bmn-dialog-head{padding:20px 18px 15px 70px}.bmn-dialog-head:before{left:18px;top:18px;width:38px;height:42px}.bmn-dialog-head:after{left:26px;top:29px;width:21px;height:20px}.bmn-dialog h2{font-size:27px}.bmn-mode-choices{gap:7px}.bmn-mode-choices button{min-height:48px;padding:11px 7px;font-size:11px}}
+
 `;
   document.head.appendChild(style);
 
