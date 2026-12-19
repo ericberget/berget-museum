@@ -57,13 +57,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* POST-IT MODE — quiet option at the very bottom of the museum menus. */
 .xmenu { max-height: calc(100dvh - 74px); overflow-y: auto; }
-.pm-menu-foot { border-top: 1px solid var(--rule); padding: 13px 3px 5px; margin: 8px 4px 0; }
+.pm-menu-foot { border-top: 1px solid var(--rule); padding: 17px 8px 8px; margin: 8px 4px 0; }
 .pm-menu-eyebrow { font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; color: var(--muted); margin: 0 0 9px; }
-.xtra .pm-toggle, .mnav .pm-toggle { appearance: none; display: inline-flex; align-items: center; gap: 7px; width: auto; min-height: 32px; padding: 7px 10px; border: 1px solid #cfad58; border-radius: 4px; background: #d7b453; color: #192126; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0; line-height: 1.25; text-transform: none; white-space: nowrap; box-shadow: none; transition: background .15s, border-color .15s; }
+.xtra .pm-toggle, .mnav .pm-toggle { appearance: none; display: inline-flex; align-items: center; gap: 7px; width: auto; min-height: 41px; padding: 10px 14px; border: 1px solid #cfad58; border-radius: 4px; background: #d7b453; color: #192126; font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0; line-height: 1.25; text-transform: none; white-space: nowrap; box-shadow: none; transition: background .15s, border-color .15s; }
 .xtra .pm-toggle:hover, .mnav .pm-toggle:hover, .xtra .pm-toggle[aria-pressed="true"], .mnav .pm-toggle[aria-pressed="true"] { background: #edcd77; border-color: #f0d48a; color: #192126; }
-.pm-toggle svg { width: 13px; height: 13px; display: block; flex: none; }
-.pm-toggle .pm-onoff { padding-left: 7px; border-left: 1px solid rgba(43,47,32,.3); font-size: 9px; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
-.pm-menu-foot .pm-tools { display: flex; align-items: center; gap: 6px 13px; flex-wrap: wrap; margin-top: 10px; }
+.pm-toggle svg { width: 15px; height: 15px; display: block; flex: none; }
+.pm-toggle .pm-onoff { padding-left: 7px; border-left: 1px solid rgba(43,47,32,.3); font-size: 10px; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+.pm-menu-hint { color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 1.45; margin: 9px 0 0; max-width: 235px; }
+.pm-menu-foot .pm-tools { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; margin-top: 12px; }
 .xtra .pm-tools button, .mnav .pm-tools button { appearance: none; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .03em; line-height: 1.4; text-transform: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .xtra .pm-tools button:hover, .mnav .pm-tools button:hover { color: var(--gold); background: none; }
 .mnav .pm-menu-foot { margin: 18px 4px 0; padding: 18px 0 5px; }
@@ -751,6 +752,26 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 </style>
 </head>
 <body>
+<!-- Netlify scans this hidden HTML form at deployment to register the private
+     Berget Museum contribution inbox. It must remain in the deployed HTML. -->
+<form name="berget-contributions" method="POST" data-netlify="true" enctype="multipart/form-data" netlify-honeypot="bot-field" hidden aria-hidden="true">
+  <input type="hidden" name="form-name" value="berget-contributions">
+  <input type="text" name="bot-field">
+  <input type="text" name="contribution_id">
+  <input type="text" name="name">
+  <input type="email" name="email">
+  <input type="text" name="type">
+  <input type="text" name="category">
+  <input type="text" name="title">
+  <textarea name="message"></textarea>
+  <input type="text" name="page">
+  <input type="text" name="image_src">
+  <input type="text" name="image_label">
+  <input type="text" name="anchor">
+  <input type="text" name="sent_at">
+  <input type="file" name="audio" accept="audio/*">
+</form>
+
 <header class="bar" data-berget-postit-ignore><div class="gut"><a class="brand" href="#home">Berget Museum</a><nav class="nav" id="nav" aria-label="Views"></nav><button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span><span></span></button><div class="xtra" id="xtra"><button type="button" id="xbtn" aria-expanded="false" aria-haspopup="true">More ▾</button><div class="xmenu" id="xmenu" hidden></div></div></div><nav class="mnav" id="mnav" aria-label="Menu" hidden></nav></header>
 
 <main>
@@ -1591,11 +1612,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   var MENU = EXTRA.filter(function (v) { return v[0] !== 'remember'; }).concat(INMENU, EXTRA.filter(function (v) { return v[0] === 'remember'; }));
 
 var postitMenu = '<div class="pm-menu-foot" data-berget-postit-ignore>' +
-  '<div class="pm-menu-eyebrow">Family tools</div>' +
-  '<button type="button" class="pm-toggle" data-berget-postit-toggle aria-pressed="false" aria-label="Turn on Post-it Mode">' +
+  '<button type="button" class="pm-toggle" data-berget-postit-toggle aria-pressed="false" aria-label="Edit Suggestions">' +
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v13l-5 5H5zM14 21v-5h5" /></svg>' +
-  '<span data-berget-postit-label>Post-it Mode</span><span class="pm-onoff" data-berget-postit-status>Off</span></button>' +
-  '<div class="pm-tools" data-berget-postit-tools hidden><button type="button" data-berget-postit-export>Export notes</button><button type="button" data-berget-postit-import>Import notes</button></div>' +
+  '<span data-berget-postit-label>Edit Suggestions</span><span class="pm-onoff" data-berget-postit-status>Off</span></button>' +
+  '<p class="pm-menu-hint">Leave a note or record a story about a photograph.</p>' +
+  '<div class="pm-tools"><button type="button" data-berget-admin-open>Review drafts</button><button type="button" data-berget-postit-export>Export</button><button type="button" data-berget-postit-import>Import</button></div>' +
   '</div>';
   $('#xmenu').innerHTML = MENU.map(function (v) { return '<a href="#' + v[0] + '"' + (v[0] === 'remember' ? ' class="cta"' : '') + '>' + v[1] + '<small>' + v[2] + '</small></a>'; }).join('') + postitMenu;
   function xclose() { $('#xmenu').hidden = true; $('#xbtn').setAttribute('aria-expanded', 'false'); }
