@@ -55,18 +55,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nav a { transition: color .2s, background .2s; } .nav a:hover { color: var(--flare); } .nav a[aria-current]:hover { color: var(--bg); } .nav a[aria-current] { color: var(--bg); background: var(--ink); }
 
 
-/* POST-IT MODE — quiet option at the very bottom of the museum menus. */
+/* POST-IT MODE — clear, friendly entry point at the bottom of the museum menus. */
 .xmenu { max-height: calc(100dvh - 74px); overflow-y: auto; }
-.pm-menu-foot { border-top: 1px solid var(--rule); padding: 17px 8px 8px; margin: 8px 4px 0; }
+.pm-menu-foot { border-top: 1px solid var(--rule); padding: 17px 8px 8px; margin: 8px 4px 0; text-align: center; }
 .pm-menu-eyebrow { font-family: var(--mono); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; color: var(--muted); margin: 0 0 9px; }
-.xtra .pm-toggle, .mnav .pm-toggle { appearance: none; display: inline-flex; align-items: center; gap: 7px; width: auto; min-height: 41px; padding: 10px 14px; border: 1px solid #cfad58; border-radius: 4px; background: #d7b453; color: #192126; font-family: var(--mono); font-weight: 700; font-size: 12px; letter-spacing: 0; line-height: 1.25; text-transform: none; white-space: nowrap; box-shadow: none; transition: background .15s, border-color .15s; }
+.pm-sticker-art { display: block; width: 54px; height: 52px; margin: 0 auto 8px; filter: drop-shadow(0 4px 3px rgba(0,0,0,.28)); transform: rotate(-5deg); }
+.pm-sticker-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.xtra .pm-toggle, .mnav .pm-toggle { appearance: none; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid #cfad58; border-radius: 7px; background: #d7b453; color: #192126; font-family: var(--mono); font-weight: 700; font-size: 13px; letter-spacing: .015em; line-height: 1.25; text-transform: none; white-space: nowrap; box-shadow: none; transition: background .15s, border-color .15s, transform .15s; }
 .xtra .pm-toggle:hover, .mnav .pm-toggle:hover, .xtra .pm-toggle[aria-pressed="true"], .mnav .pm-toggle[aria-pressed="true"] { background: #edcd77; border-color: #f0d48a; color: #192126; }
-.pm-toggle svg { width: 15px; height: 15px; display: block; flex: none; }
-.pm-toggle .pm-onoff { padding-left: 7px; border-left: 1px solid rgba(43,47,32,.3); font-size: 10px; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
-.pm-menu-hint { color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 1.45; margin: 9px 0 0; max-width: 235px; }
-.pm-menu-foot .pm-tools { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; margin-top: 12px; }
+.xtra .pm-toggle:active, .mnav .pm-toggle:active { transform: translateY(1px); }
+.pm-toggle .pm-onoff { padding-left: 8px; border-left: 1px solid rgba(43,47,32,.3); font-size: 10px; opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+.pm-menu-hint { color: var(--muted); font-family: var(--mono); font-size: 10px; line-height: 1.45; margin: 9px auto 0; max-width: 235px; text-align: center; }
+.pm-menu-foot .pm-tools { display: flex; align-items: center; justify-content: center; gap: 7px 12px; flex-wrap: wrap; margin-top: 12px; }
 .xtra .pm-tools button, .mnav .pm-tools button { appearance: none; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; box-shadow: none; font-family: var(--mono); font-size: 10px; font-weight: 400; letter-spacing: .03em; line-height: 1.4; text-transform: none; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
 .xtra .pm-tools button:hover, .mnav .pm-tools button:hover { color: var(--gold); background: none; }
+.xtra .pm-tools [data-berget-postit-export], .mnav .pm-tools [data-berget-postit-export] { appearance: none; border: 1px solid rgba(215,180,83,.62); border-radius: 999px; padding: 7px 13px; background: rgba(215,180,83,.10); color: #e3c574; font-size: 10px; font-weight: 650; text-decoration: none; text-underline-offset: 0; }
+.xtra .pm-tools [data-berget-postit-export]:hover, .mnav .pm-tools [data-berget-postit-export]:hover { border-color: #e8c66c; background: #d7b453; color: #192126; }
 .mnav .pm-menu-foot { margin: 18px 4px 0; padding: 18px 0 5px; }
 .mnav .pm-menu-eyebrow { font-size: 10px; }
 .mnav .pm-tools { margin: 12px 0 0; }
@@ -1612,9 +1616,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   var MENU = EXTRA.filter(function (v) { return v[0] !== 'remember'; }).concat(INMENU, EXTRA.filter(function (v) { return v[0] === 'remember'; }));
 
 var postitMenu = '<div class="pm-menu-foot" data-berget-postit-ignore>' +
-  '<button type="button" class="pm-toggle" data-berget-postit-toggle aria-pressed="false" aria-label="Edit Suggestions">' +
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v13l-5 5H5zM14 21v-5h5" /></svg>' +
-  '<span data-berget-postit-label>Edit Suggestions</span><span class="pm-onoff" data-berget-postit-status>Off</span></button>' +
+  '<div class="pm-sticker-art" aria-hidden="true"><svg viewBox="0 0 72 68" fill="none" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-5 36 34)"><path d="M10 5H61V47L43 62H10V5Z" fill="#F2D16F" stroke="#C6A34F" stroke-width="1.2"/><path d="M43 47H61L43 62V47Z" fill="#D7B45C"/><path d="M43 47V62" stroke="#B18D3E" stroke-width="1.1"/><path d="M20 20H50M20 29H47M20 38H39" stroke="#9B8047" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></g></svg></div>' +
+  '<button type="button" class="pm-toggle" data-berget-postit-toggle aria-pressed="false" aria-label="POST-IT Mode">' +
+  '<span data-berget-postit-label>POST-IT Mode</span><span class="pm-onoff" data-berget-postit-status>Off</span></button>' +
   '<p class="pm-menu-hint">Leave a note or record a story about a photograph.</p>' +
   '<div class="pm-tools"><button type="button" data-berget-admin-open>Review drafts</button><button type="button" data-berget-postit-export>Export</button><button type="button" data-berget-postit-import>Import</button></div>' +
   '</div>';

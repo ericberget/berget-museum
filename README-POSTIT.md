@@ -1,14 +1,14 @@
-# Berget Museum — Edit Suggestions + Send to Museum
+# Berget Museum — POST-IT Mode + Send to Museum
 
-This is the **real Berget Museum source**, with the original exhibits/images/data intact. The addition is a small gold **Edit Suggestions** control at the bottom of the existing **More** dropdown and mobile menu.
+This is the **real Berget Museum source**, with the original exhibits/images/data intact. The addition is a small gold **POST-IT Mode** control at the bottom of the existing **More** dropdown and mobile menu.
 
 ## Family-member experience
 
-1. Open the museum and select **More → Edit Suggestions** (or the mobile menu).
+1. Open the museum and select **More → POST-IT Mode** (or the mobile menu).
 2. Click a photograph or exhibit.
 3. Choose **Write a note** or **Record a story**. Recording works on HTTPS sites with microphone permission. Voice memos may also be uploaded.
 4. Add a name (required when sending) and optionally an email address.
-5. Choose **Send to museum**. The UI displays an uploading state, then **Submitted for review** only after an HTTP success response from the host.
+5. Choose **Send to Eric**. The UI displays an uploading state, then **Submitted for review** only after an HTTP success response from the host.
 6. If sending fails, the draft and any audio recording remain in the browser to retry. **Save for later** deliberately keeps a local draft.
 
 **Important:** Until the updated site is deployed on Netlify **and Netlify form detection is enabled**, only local drafts work. No submission is automatically delivered from a downloaded/offline HTML preview.
@@ -35,7 +35,7 @@ In the Netlify owner dashboard:
 
 ## Code changed
 
-- **`index.html`**: tiny Edit Suggestions control in desktop and mobile menus; hidden, real HTML form Netlify registers on deploy; exhibit anchors and original museum retained.
+- **`index.html`**: tiny POST-IT Mode control in desktop and mobile menus; hidden, real HTML form Netlify registers on deploy; exhibit anchors and original museum retained.
 - **`postit-mode.js`**: written/audio contribution editor, 3-minute recorder, local draft backup, private Netlify Forms POST, failure/retry state and confirmation; local draft review and portable backup import/export.
 - **`README-POSTIT.md`**: this deployment guide.
 

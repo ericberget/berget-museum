@@ -332,9 +332,9 @@ body.bmn-placement-on{cursor:crosshair!important}
   function setActive(on) {
     active=!!on;root.classList.toggle('bmn-enabled',active);document.body.classList.toggle('bmn-placement-on',active);
     for(const button of toggleButtons){
-      button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'Exit Edit Suggestions':'Edit Suggestions');
+      button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',active?'Exit POST-IT Mode':'POST-IT Mode');
       const label=button.querySelector('[data-berget-postit-label]');
-      if(label)label.textContent=active?'Done Editing':'Edit Suggestions';
+      if(label)label.textContent=active?'Exit POST-IT Mode':'POST-IT Mode';
       const status=button.querySelector('[data-berget-postit-status]');if(status)status.textContent=active?'On':'Off';
     }
     render();closeMenus();
@@ -454,7 +454,7 @@ body.bmn-placement-on{cursor:crosshair!important}
     const mark=el('div','bmn-confirm-mark','✓');mark.setAttribute('aria-hidden','true');dialog.appendChild(mark);
     dialog.appendChild(el('div','bmn-eyebrow','BERGET MUSEUM / FAMILY COLLECTION'));
     dialog.appendChild(el('h2','','Submitted for review'));
-    dialog.appendChild(el('p','','Thank you, '+(note.author||'friend')+'. Your '+(note.type==='audio'?'recorded story':'note')+' was sent to the museum’s private submissions inbox. It won’t appear publicly unless the curator chooses to publish it.'));
+    dialog.appendChild(el('p','','Thank you, '+(note.author||'friend')+'. Your '+(note.type==='audio'?'recorded story':'note')+' has been sent to Eric’s private review inbox. It won’t appear in the museum until Eric chooses to publish it.'));
     const done=el('button','bmn-primary','Back to the museum');done.type='button';
     done.addEventListener('click',()=>{wrap.remove();if(modal===wrap)modal=null;});dialog.appendChild(done);wrap.appendChild(dialog);root.appendChild(wrap);modal=wrap;
     wrap.addEventListener('pointerdown',e=>{if(e.target===wrap){wrap.remove();if(modal===wrap)modal=null;}});
@@ -482,7 +482,7 @@ body.bmn-placement-on{cursor:crosshair!important}
           <div class="bmn-field-row"><div class="bmn-field"><label for="bmn-author">Your name</label><input id="bmn-author" maxlength="60" placeholder="e.g. Uncle Ron" autocomplete="name" /></div><div class="bmn-field"><label for="bmn-email">Email (optional)</label><input id="bmn-email" maxlength="120" type="email" placeholder="So the museum can reply" autocomplete="email" /></div></div>
         </div><p class="bmn-privacy">Only contributions you choose to send will go to the museum’s private review inbox. They will not appear publicly until reviewed.</p>
         <p class="bmn-send-help" role="status" aria-live="polite"></p>
-        <div class="bmn-dialog-foot">${!isNew?'<button type="button" class="bmn-danger">Delete local copy</button>':''}<span class="bmn-spacer"></span><button type="button" class="bmn-secondary bmn-draft">Save for later</button><button type="submit" class="bmn-primary">Send to museum</button></div></form>
+        <div class="bmn-dialog-foot">${!isNew?'<button type="button" class="bmn-danger">Delete local copy</button>':''}<span class="bmn-spacer"></span><button type="button" class="bmn-secondary bmn-draft">Save for later</button><button type="submit" class="bmn-primary">Send to Eric</button></div></form>
       </section>`;
     root.appendChild(wrap);modal=wrap;
     wrap.querySelector('.bmn-context-target').textContent=note.imageLabel|| (note.imageSrc?'Photograph in '+pageName(note.page):pageName(note.page));
@@ -496,7 +496,7 @@ body.bmn-placement-on{cursor:crosshair!important}
     function switchMode(mode){currentMode=mode;
       for(const button of wrap.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',String(button.dataset.mode===mode));
       for(const panel of wrap.querySelectorAll('[data-panel]'))panel.hidden=panel.dataset.panel!==mode;
-      saveButton.textContent=mode==='audio'?'Send recording':'Send to museum';
+      saveButton.textContent=mode==='audio'?'Send to Eric':'Send to Eric';
     }
     wrap.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{if(recorder?.state==='recording')return;switchMode(button.dataset.mode);}));
     switchMode(currentMode);
@@ -575,12 +575,12 @@ body.bmn-placement-on{cursor:crosshair!important}
         render();if(admin)renderAdmin();
         return {blob};
       }catch(error){sendHelp.textContent='Unable to save a backup: '+error.message;sendHelp.dataset.error='true';return null;}
-      finally {saving=false;saveButton.disabled=false;wrap.querySelector('.bmn-draft').disabled=false;saveButton.textContent=currentMode==='audio'?'Send recording':'Send to museum';}
+      finally {saving=false;saveButton.disabled=false;wrap.querySelector('.bmn-draft').disabled=false;saveButton.textContent=currentMode==='audio'?'Send to Eric':'Send to Eric';}
     }
     wrap.querySelector('.bmn-draft').addEventListener('click',async()=>{
       const saved=await validateAndSave({willSend:false});
       if(!saved)return;
-      closeEditor();render();showToast('Draft saved on this device only. Open it again and select “Send to museum” to share.');
+      closeEditor();render();showToast('Draft saved on this device only. Open it again and select “Send to Eric” to share.');
     });
     wrap.querySelector('form').addEventListener('submit',async e=>{
       e.preventDefault();
@@ -595,8 +595,8 @@ body.bmn-placement-on{cursor:crosshair!important}
         closeEditor();render();if(admin)renderAdmin();showSubmittedConfirmation(note);
       }catch(error){
         sendHelp.dataset.error='true';
-        sendHelp.textContent=error.message+' Your draft is still saved on this device. Try “Send to museum” again when ready.';
-        saveButton.textContent=currentMode==='audio'?'Send recording':'Send to museum';
+        sendHelp.textContent=error.message+' Your draft is still saved on this device. Try “Send to Eric” again when ready.';
+        saveButton.textContent=currentMode==='audio'?'Send to Eric':'Send to Eric';
       }finally{saving=false;if(wrap.isConnected){saveButton.disabled=false;wrap.querySelector('.bmn-draft').disabled=false;}}
     });
     wrap._cleanup=()=>{closed=true;cancelRecorder();clearPreview();};
